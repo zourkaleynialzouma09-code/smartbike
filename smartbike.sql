@@ -2,8 +2,8 @@
 -- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
--- Hôte : 127.0.0.1
--- Généré le : mer. 08 avr. 2026 à 05:26
+-- Hôte : 127.0.0.1:3306
+-- Généré le : mer. 24 juin 2026 à 21:21
 -- Version du serveur : 10.4.32-MariaDB
 -- Version de PHP : 8.2.12
 
@@ -52,7 +52,7 @@ CREATE TABLE `contacts` (
 --
 
 INSERT INTO `contacts` (`id`, `nom`, `prenom`, `email`, `message`) VALUES
-(1, 'Alzouma Zourkaleyni', 'Abdoul Wahid', 'a.alzoumazourkaleyn@ecoles-epsi.net', 'iiii');
+(1, 'kjjijz', 'kjnjno', 'iojoijhjbnjds@gmail.com', 'Big dev');
 
 -- --------------------------------------------------------
 
@@ -87,7 +87,7 @@ INSERT INTO `velos` (`id`, `nom`, `prix`, `description`, `image_path`) VALUES
 --
 ALTER TABLE `commandes`
   ADD PRIMARY KEY (`id`),
-  ADD KEY `velo_id` (`velo_id`);
+  ADD KEY `commandes_ibfk_1` (`velo_id`);
 
 --
 -- Index pour la table `contacts`
@@ -116,7 +116,7 @@ ALTER TABLE `commandes`
 -- AUTO_INCREMENT pour la table `contacts`
 --
 ALTER TABLE `contacts`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT pour la table `velos`
@@ -132,7 +132,7 @@ ALTER TABLE `velos`
 -- Contraintes pour la table `commandes`
 --
 ALTER TABLE `commandes`
-  ADD CONSTRAINT `commandes_ibfk_1` FOREIGN KEY (`velo_id`) REFERENCES `velos` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+  ADD CONSTRAINT `commandes_ibfk_1` FOREIGN KEY (`velo_id`) REFERENCES `velos` (`id`) ON DELETE CASCADE;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

@@ -1,45 +1,38 @@
 <?php
-
-// Inclure une fois la configuration de la base de données
 require_once 'db_connection.php';
+require_once 'functions.php';
 
-// Vérifier si un ID est passé en paramètre
-if (isset($_GET['id'])) {
-    $id = intval($_GET['id']);
-    // Requête pour récupérer les détails du vélo
-    $sql = "SELECT * FROM smartbike.velos WHERE id = ?";
-    $stmt = $conn->prepare($sql);
-    $stmt->bind_param("i", $id);
-    $stmt->execute();
-    $result = $stmt->get_result();
-    $velo = $result->fetch_assoc();
-} else {
-    echo "Aucun vélo sélectionné.";
+$id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+
+if (!$id) {
+    include 'header.php';
+    echo '<main class="page-container"><p class="error">Aucun vélo valide sélectionné.</p></main>';
+    include 'footer.php';
     exit;
 }
+
+$stmt = $conn->prepare('SELECT id, nom, description, prix, image_path FROM velos WHERE id = ?');
+$stmt->bind_param('i', $id);
+$stmt->execute();
+$velo = $stmt->get_result()->fetch_assoc();
+$stmt->close();
+
+include 'header.php';
 ?>
 
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= htmlspecialchars($velo['nom']) ?> - Détails</title>
-    <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-    <?php include 'header.php'; ?>
+<main class="page-container">
+    <?php if ($velo): ?>
+        <h1><?= e($velo['nom']) ?></h1>
 
-    <main>
-        <h1><?= htmlspecialchars($velo['nom']) ?></h1>
         <div class="velo-details">
-            <img src="<?= htmlspecialchars($velo['image_path']) ?>" alt="<?= htmlspecialchars($velo['nom']) ?>">
-            <p><strong>Description:</strong> <?= htmlspecialchars($velo['description']) ?></p>
-            <p><strong>Prix:</strong> <?= htmlspecialchars($velo['prix']) ?> €</p>
-            <a href="commander.php?velo_id=<?= $velo['id'] ?>" class="btn">Commander</a>
+            <img src="<?= e($velo['image_path']) ?>" alt="<?= e($velo['nom']) ?>">
+            <p><strong>Description :</strong> <?= e($velo['description']) ?></p>
+            <p><strong>Prix :</strong> <?= number_format((float) $velo['prix'], 2, ',', ' ') ?> €</p>
+            <a href="commander.php?velo_id=<?= (int) $velo['id'] ?>" class="btn">Commander</a>
         </div>
-    </main>
+    <?php else: ?>
+        <p class="error">Le vélo demandé n'existe pas.</p>
+    <?php endif; ?>
+</main>
 
-    <?php include 'footer.php'; ?>
-</body>
-</html>
+<?php include 'footer.php'; ?>
